@@ -1,59 +1,32 @@
-# EventhubSlimAmmar
+# EventHub — Slim Ammar
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.34.
+Application Angular standalone pour consulter des événements étudiants, voir leurs détails, les filtrer par catégorie et gérer des favoris. Tout est côté client.
 
-## Development server
+## Versions
+Angular 21, Node.js 22.
 
-To start a local development server, run:
+## Installation et lancement
+    npm install
+    npm start        # http://localhost:4200
+    npm run build
 
-```bash
-ng serve
-```
+Si `npm install` affiche l'erreur « edgesOut » : `npx npm@11 install`.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+## Composants
+- **Header** : titre, menu avec lien actif et compteur de favoris.
+- **EventList** : liste les événements et gère le filtre de catégorie avec des Signals.
+- **EventCard** : affiche un événement (`input()`) et signale le clic sur favori (`output()`).
+- **EventDetails** : affiche l'événement dont l'identifiant est dans la route, ou un message d'erreur.
+- **About** : présentation, chargée en lazy loading.
+- **NotFound** : page affichée pour une URL inconnue.
 
-## Code scaffolding
+## Choix techniques
+Les données sont dans `src/app/data/events.ts` pour être partagées entre la liste et le détail. Les favoris sont dans `FavoritesService` pour être conservés pendant la navigation (ils sont perdus au rechargement de la page).
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+## Fonctionnalités
+Liste, filtre, liste vide (catégorie « Culture »), favoris, détail, routage, redirection, page 404, affichage mobile.
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+## Captures
+![Liste](docs/liste.png)
+![Détail](docs/detail.png)
+![Mobile](docs/mobile.png)
