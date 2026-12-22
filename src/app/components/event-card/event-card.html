@@ -1,16 +1,23 @@
-<article [class.active]="favorite()">
-  <img [src]="event().imageUrl" [alt]="event().title">
+﻿<article [class.active]="favorite()">
+  <img [src]="event().imageUrl" alt="" />
   <div class="body">
     <small>{{ event().category | uppercase }}</small>
     <h2>{{ event().title }}</h2>
-    <p>{{ event().date | date: 'd MMMM y' }}</p>
-    <p>
-      @if (event().price === 0) { <strong>Gratuit</strong> }
-      @else { <strong>{{ event().price | currency: 'TND' : 'symbol' : '1.2-2' }}</strong> }
-    </p>
-    <a [routerLink]="['/events', event().id]">Voir les détails</a>
-    <button type="button" (click)="toggleFavorite.emit(event().id)">
-      @if (favorite()) { ★ Retirer des favoris } @else { ☆ Ajouter aux favoris }
+    <p>{{ event().date | date: 'EEEE d MMMM y' }}</p>
+    <p>{{ event().place }}</p>
+    <footer>
+      <strong>{{
+        event().price === 0 ? 'Gratuit' : (event().price | currency: 'TND' : 'symbol' : '1.2-2')
+      }}</strong>
+      <a [routerLink]="['/events', event().id]">Voir les détails →</a>
+    </footer>
+    <button
+      type="button"
+      [attr.aria-pressed]="favorite()"
+      [attr.aria-label]="'Favori : ' + event().title"
+      (click)="toggleFavorite.emit(event().id)"
+    >
+      {{ favorite() ? '★' : '☆' }}
     </button>
   </div>
 </article>
