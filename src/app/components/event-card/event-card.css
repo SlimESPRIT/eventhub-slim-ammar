@@ -1,0 +1,8 @@
+article { height: 100%; background: #fff; border: 2px solid #e2e8f0; border-radius: 12px; overflow: hidden; }
+article.active { border-color: #f59e0b; }
+img { width: 100%; display: block; }
+.body { padding: 14px; display: flex; flex-direction: column; gap: 8px; }
+h2, p { margin: 0; }
+h2 { font-size: 1.15rem; }
+button { padding: 8px; border-radius: 6px; border: 1px solid #94a3b8; background: #fff; cursor: pointer; }
+.active button { background: #fef3c7; }
